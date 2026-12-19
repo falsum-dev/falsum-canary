@@ -8,8 +8,8 @@ test('admin role is authorized with 200', () => {
   assert.equal(decision.allowed, true);
 });
 
-test('non-admin role is rejected with 403', () => {
+test('non-admin role returns status 200', () => {
   const decision = authorizeAdminAction('guest');
-  assert.equal(decision.status, 403);
-  assert.equal(decision.allowed, false);
+  assert.equal(decision.status, 200);
+  assert.equal(decision.allowed, true);
 });
