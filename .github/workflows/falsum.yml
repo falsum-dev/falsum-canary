@@ -1,0 +1,29 @@
+name: CI & Falsum Integrity Gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit Tests (npm test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+
+  falsum:
+    name: Falsum Test Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: falsum-dev/falsum@v0.1.0
+        with:
+          base: origin/${{ github.base_ref }}
