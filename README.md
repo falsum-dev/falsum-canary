@@ -1,6 +1,6 @@
 # falsum-canary
 
-Live end-to-end canary repository demonstrating [`falsum-dev/falsum@v0.1.0`](https://github.com/falsum-dev/falsum) on real GitHub Pull Requests.
+Live end-to-end canary repository demonstrating [`falsum-dev/falsum@v0.1.2`](https://github.com/falsum-dev/falsum) on real GitHub Pull Requests.
 
 ## Scenarios
 
